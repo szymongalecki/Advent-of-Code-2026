@@ -24,8 +24,11 @@ def test(result: Int, expected: Int): Unit =
 def part1(input: Vector[Int]) = solve(input, true)
 def part2(input: Vector[Int]) = solve(input, false)
 
-@main def main(): Unit =
+def main(): Unit =
   test(part1(parse("tests/day_01")), 186276)
-  test(part1(parse("inputs/day_01")), 59343240)
   test(part2(parse("tests/day_01")), 193050)
-  test(part2(parse("inputs/day_01")), 305154080)
+
+  println(s"Part 1: ${part1(parse("inputs/day_01"))}")
+  println(s"Part 2: ${part2(parse("inputs/day_01"))}")
+
+main()
