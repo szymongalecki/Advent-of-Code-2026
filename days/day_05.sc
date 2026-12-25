@@ -33,5 +33,19 @@ def part1(buttons: Vector[String]) = (1 to 3)
   .toSet
   .sum
 
+def part2(buttons: Vector[String]): Int =
+  @tailrec
+  def inner(visitedValues: Set[Int], startingValues: Set[Int]): Int =
+    if startingValues.isEmpty then visitedValues.sum
+    else
+      val reachedValues = startingValues
+        .flatMap(t => buttons.map(b => evaluate(Vector(b), t)))
+        .filter(v => v < 10000)
+      inner(visitedValues.union(reachedValues), reachedValues.diff(visitedValues))
+  inner(Set(), Set(0))
+
 test(part1(parse("tests/day_05")), 4268)
+test(part2(parse("tests/day_05")), 35332647)
+
 println(s"Part 1: ${part1(parse("inputs/day_05"))}")
+println(s"Part 2: ${part2(parse("inputs/day_05"))}")
